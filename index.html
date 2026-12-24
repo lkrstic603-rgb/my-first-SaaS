@@ -452,7 +452,30 @@ document.getElementById('flipForm').addEventListener('submit',e=>{
   showPage('dashboard',document.querySelector('.nav'));
   alert('Your flip was saved!');
 });
+function editFlip(id) {
+  const flip = flips.find(f => f.id === id);
+  if (!flip) return;
 
+  const product = prompt('Product name:', flip.product);
+  if (product === null) return;
+
+  const buy = Number(prompt('Buying price:', flip.buy));
+  const sell = Number(prompt('Selling price:', flip.sell));
+  const fees = Number(prompt('Fees:', flip.fees));
+
+  if (!product.trim() || ![buy, sell, fees].every(Number.isFinite) || buy < 0 || sell < 0 || fees < 0) {
+    alert('Please enter valid information.');
+    return;
+  }
+
+  flip.product = product.trim();
+  flip.buy = buy;
+  flip.sell = sell;
+  flip.fees = fees;
+
+  save();
+  alert('Flip updated!');
+}
 function deleteFlip(id) {
   if(confirm('Delete this flip?')) {
     flips=flips.filter(f=>f.id!==id);
@@ -463,7 +486,8 @@ function deleteFlip(id) {
 function tableHTML(items) {
   if(!items.length) return '<div class="empty">No flips yet. Add your first flip to get started!</div>';
   return '<table><thead><tr><th>Product</th><th>Platform</th><th>Profit</th><th></th></tr></thead><tbody>'+
-  items.map(f=>'<tr><td>'+escapeHTML(f.product)+'<br><span class="note">'+f.date+'</span></td><td>'+escapeHTML(f.platform)+'</td><td class="'+(f.sell-f.buy-f.fees>=0?'green':'red')+'">'+money(f.sell-f.buy-f.fees)+'</td><td><button class="delete" onclick="deleteFlip('+f.id+')">Delete</button></td></tr>').join('')+
+  items.map(f=>'<tr><td>'+escapeHTML(f.product)+'<br><span class="note">'+f.date+'</span></td><td>'+escapeHTML(f.platform)+'</td><td class="'+(f.sell-f.buy-f.fees>=0?'green':'red')+'">'+money(f.sell-f.buy-f.fees)+'</td><td><button class="secondary" onclick="editFlip('+f.id+')">Edit</button>
+<button class="delete" onclick="deleteFlip('+f.id+')">Delete</button></td></tr>').join('')+
   '</tbody></table>';
 }
 
