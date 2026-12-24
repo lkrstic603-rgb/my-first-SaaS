@@ -2,111 +2,495 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FlipProfit - Reseller Tracker</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #090d18;
-      color: white;
-    }
-    header {
-      padding: 25px 8%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #202a3d;
-    }
-    .logo { font-size: 24px; font-weight: bold; color: #38bdf8; }
-    main { max-width: 850px; margin: 70px auto; padding: 20px; }
-    h1 { font-size: 46px; margin-bottom: 12px; }
-    p { color: #aab5c9; line-height: 1.6; }
-    .panel {
-      background: #111a2b;
-      padding: 25px;
-      border: 1px solid #26364e;
-      border-radius: 16px;
-      margin-top: 30px;
-    }
-    label { display: block; margin: 16px 0 8px; }
-    input {
-      width: 100%;
-      padding: 13px;
-      border-radius: 8px;
-      border: 1px solid #33445e;
-      background: #091222;
-      color: white;
-      font-size: 16px;
-    }
-    button {
-      margin-top: 20px;
-      padding: 14px 22px;
-      border: 0;
-      border-radius: 8px;
-      background: #0ea5e9;
-      color: white;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    #result {
-      margin-top: 20px;
-      font-size: 25px;
-      color: #4ade80;
-      font-weight: bold;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FlipProfit — Reseller Dashboard</title>
+<style>
+:root {
+  --bg:#080d19;
+  --panel:#111a2c;
+  --panel2:#162239;
+  --border:#25344e;
+  --blue:#24a9f5;
+  --text:#f5f8ff;
+  --muted:#8998b2;
+  --green:#36d99a;
+  --red:#ff647c;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,Arial,sans-serif;
+}
+button,input,select {font:inherit}
+button {cursor:pointer}
+.app {display:flex;min-height:100vh}
+.sidebar {
+  width:245px;
+  padding:28px 18px;
+  border-right:1px solid var(--border);
+  background:#0b1221;
+  position:fixed;
+  top:0;bottom:0;
+}
+.logo {
+  font-size:24px;
+  font-weight:800;
+  color:var(--blue);
+  margin:4px 10px 40px;
+}
+.logo span {color:white}
+.nav-label {
+  color:var(--muted);
+  font-size:11px;
+  letter-spacing:1.5px;
+  margin:25px 12px 12px;
+}
+.nav {
+  display:block;
+  padding:13px 14px;
+  border-radius:9px;
+  color:#aebbd0;
+  margin-bottom:7px;
+  cursor:pointer;
+}
+.nav:hover,.nav.active {
+  background:#152b48;
+  color:#42b9ff;
+}
+.main {
+  margin-left:245px;
+  width:calc(100% - 245px);
+  padding:35px 42px;
+  max-width:1600px;
+}
+.topbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  margin-bottom:35px;
+}
+h1 {font-size:29px;margin:0 0 8px}
+.subtitle {color:var(--muted);font-size:14px}
+.user {
+  background:var(--panel2);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:11px 15px;
+}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:18px;
+  margin:25px 0;
+}
+.card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:22px;
+}
+.stat-label {font-size:13px;color:var(--muted)}
+.stat-value {
+  font-size:27px;
+  font-weight:750;
+  margin-top:15px;
+}
+.green {color:var(--green)}
+.blue {color:var(--blue)}
+.red {color:var(--red)}
+.section-title {
+  font-size:18px;
+  font-weight:700;
+  margin-bottom:18px;
+}
+.content-grid {
+  display:grid;
+  grid-template-columns:1.5fr 1fr;
+  gap:20px;
+}
+.panel {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:23px;
+  margin-bottom:20px;
+}
+table {width:100%;border-collapse:collapse;text-align:left}
+th {
+  color:var(--muted);
+  font-size:12px;
+  font-weight:500;
+  padding:13px 8px;
+}
+td {
+  padding:15px 8px;
+  border-top:1px solid var(--border);
+  font-size:13px;
+}
+.empty {
+  text-align:center;
+  padding:30px 5px;
+  color:var(--muted);
+}
+.primary {
+  background:var(--blue);
+  border:0;
+  color:white;
+  font-weight:700;
+  border-radius:8px;
+  padding:12px 17px;
+}
+.primary:hover {background:#0789d6}
+.secondary {
+  background:var(--panel2);
+  border:1px solid var(--border);
+  color:white;
+  border-radius:8px;
+  padding:10px 13px;
+}
+.delete {
+  background:transparent;
+  border:0;
+  color:var(--red);
+}
+.form-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+}
+.field label {
+  display:block;
+  color:#aab8cf;
+  font-size:13px;
+  margin-bottom:8px;
+}
+.field input,.field select {
+  width:100%;
+  padding:13px;
+  border:1px solid var(--border);
+  background:#091222;
+  border-radius:8px;
+  color:white;
+  outline:none;
+}
+.field input:focus {border-color:var(--blue)}
+.full {grid-column:1/-1}
+.result {
+  padding:16px;
+  border-radius:9px;
+  background:#0b2030;
+  margin:15px 0;
+}
+.result strong {color:var(--green);font-size:24px}
+.page {display:none}
+.page.active {display:block}
+.bar-row {margin:18px 0}
+.bar-label {
+  display:flex;
+  justify-content:space-between;
+  font-size:13px;
+  margin-bottom:8px;
+}
+.bar {
+  background:#24344d;
+  height:9px;
+  border-radius:20px;
+  overflow:hidden;
+}
+.bar-fill {
+  height:100%;
+  background:var(--blue);
+  border-radius:20px;
+}
+.note {color:var(--muted);font-size:12px;line-height:1.6}
+@media(max-width:950px) {
+  .sidebar {width:190px}
+  .main {margin-left:190px;width:calc(100% - 190px);padding:25px 20px}
+  .grid {grid-template-columns:repeat(2,1fr)}
+  .content-grid {grid-template-columns:1fr}
+}
+@media(max-width:600px) {
+  .sidebar {
+    position:static;
+    width:100%;
+    padding:12px;
+    border-right:0;
+    border-bottom:1px solid var(--border);
+  }
+  .app {display:block}
+  .logo {margin:5px 8px 15px}
+  .nav-label {display:none}
+  .sidebar nav {display:flex;flex-wrap:wrap;gap:5px}
+  .nav {padding:9px;font-size:12px;margin:0}
+  .main {margin:0;width:100%;padding:20px 14px}
+  .grid {gap:10px}
+  .card {padding:15px}
+  .stat-value {font-size:21px}
+  .form-grid {grid-template-columns:1fr}
+  .full {grid-column:auto}
+  h1 {font-size:24px}
+  .panel {overflow-x:auto;padding:15px}
+}
+</style>
 </head>
 <body>
-  <header>
-    <div class="logo">FlipProfit.</div>
-    <span>Reseller Tools</span>
-  </header>
+<div class="app">
+<aside class="sidebar">
+  <div class="logo">Flip<span>Profit.</span></div>
+  <div class="nav-label">WORKSPACE</div>
+  <nav>
+    <div class="nav active" onclick="showPage('dashboard',this)">▦ Dashboard</div>
+    <div class="nav" onclick="showPage('flips',this)">◈ My flips</div>
+    <div class="nav" onclick="showPage('add',this)">＋ Add a flip</div>
+    <div class="nav" onclick="showPage('analytics',this)">▥ Analytics</div>
+  </nav>
+  <div class="nav-label">ACCOUNT</div>
+  <div class="nav" onclick="showPage('about',this)">ⓘ About FlipProfit</div>
+</aside>
 
-  <main>
-    <h1>Know your profit.<br>Every single flip.</h1>
-    <p>Calculate your real profit before and after selling your products.</p>
+<main class="main">
+<header class="topbar">
+  <div>
+    <h1 id="heading">Dashboard</h1>
+    <div class="subtitle">Your reselling business at a glance.</div>
+  </div>
+  <div class="user">👋 Welcome!</div>
+</header>
 
-    <div class="panel">
-      <h2>Profit Calculator</h2>
-
-      <label>Buying price ($)</label>
-      <input type="number" id="buy" placeholder="50" min="0" step="0.01">
-
-      <label>Selling price ($)</label>
-      <input type="number" id="sell" placeholder="100" min="0" step="0.01">
-
-      <label>Fees and shipping ($)</label>
-      <input type="number" id="fees" placeholder="10" min="0" step="0.01">
-
-      <button onclick="calculate()">Calculate Profit</button>
-
-      <div id="result">Your profit will appear here.</div>
+<section id="dashboard" class="page active">
+  <div class="grid">
+    <div class="card">
+      <div class="stat-label">Total revenue</div>
+      <div class="stat-value blue" id="revenue">$0.00</div>
     </div>
-  </main>
+    <div class="card">
+      <div class="stat-label">Total profit</div>
+      <div class="stat-value green" id="profit">$0.00</div>
+    </div>
+    <div class="card">
+      <div class="stat-label">Total flips</div>
+      <div class="stat-value" id="count">0</div>
+    </div>
+    <div class="card">
+      <div class="stat-label">Average profit</div>
+      <div class="stat-value" id="average">$0.00</div>
+    </div>
+  </div>
 
-  <script>
-    function calculate() {
-      const buy = Number(document.getElementById("buy").value);
-      const sell = Number(document.getElementById("sell").value);
-      const fees = Number(document.getElementById("fees").value);
+  <div class="content-grid">
+    <div class="panel">
+      <div class="section-title">Recent flips</div>
+      <div id="recent"></div>
+    </div>
+    <div class="panel">
+      <div class="section-title">Quick actions</div>
+      <p class="note">Keep track of every product you buy and sell.</p>
+      <button class="primary" onclick="showPage('add')">＋ Add a new flip</button>
+      <p class="note" style="margin-top:22px">Your dashboard updates automatically whenever you save a flip.</p>
+    </div>
+  </div>
+</section>
 
-      if (!document.getElementById("buy").value ||
-          !document.getElementById("sell").value ||
-          document.getElementById("fees").value === "" ||
-          buy < 0 || sell < 0 || fees < 0) {
-        document.getElementById("result").textContent =
-          "Please enter valid amounts.";
-        return;
-      }
+<section id="add" class="page">
+  <div class="panel">
+    <div class="section-title">Add a new flip</div>
+    <form id="flipForm">
+      <div class="form-grid">
+        <div class="field full">
+          <label>Product name</label>
+          <input id="product" placeholder="e.g. Dyson V8 Vacuum" required>
+        </div>
+        <div class="field">
+          <label>Buying price ($)</label>
+          <input id="buy" type="number" min="0" step="0.01" placeholder="50" required>
+        </div>
+        <div class="field">
+          <label>Selling price ($)</label>
+          <input id="sell" type="number" min="0" step="0.01" placeholder="120" required>
+        </div>
+        <div class="field">
+          <label>Fees and shipping ($)</label>
+          <input id="fees" type="number" min="0" step="0.01" value="0" required>
+        </div>
+        <div class="field">
+          <label>Platform</label>
+          <select id="platform">
+            <option>eBay</option>
+            <option>Mercari</option>
+            <option>Vinted</option>
+            <option>Facebook Marketplace</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="result">
+        <div class="stat-label">Estimated profit</div>
+        <strong id="liveProfit">$0.00</strong>
+      </div>
+      <button class="primary" type="submit">Save flip →</button>
+    </form>
+  </div>
+</section>
 
-      const profit = sell - buy - fees;
+<section id="flips" class="page">
+  <div class="panel">
+    <div class="section-title">My flips</div>
+    <div id="allFlips"></div>
+  </div>
+</section>
 
-      document.getElementById("result").textContent =
-        "Your profit: $" + profit.toFixed(2);
-    }
-  </script>
+<section id="analytics" class="page">
+  <div class="grid">
+    <div class="card">
+      <div class="stat-label">Total profit</div>
+      <div class="stat-value green" id="analyticsProfit">$0.00</div>
+    </div>
+    <div class="card">
+      <div class="stat-label">Items sold</div>
+      <div class="stat-value" id="analyticsCount">0</div>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="section-title">Profit by product</div>
+    <div id="bars"></div>
+  </div>
+</section>
+
+<section id="about" class="page">
+  <div class="panel">
+    <div class="section-title">About FlipProfit</div>
+    <p>FlipProfit helps resellers track their purchases, sales, fees and profits in one place.</p>
+    <p class="note">Version 1.0 · Free reseller tools</p>
+  </div>
+</section>
+
+<footer class="note" style="margin-top:25px">
+  FlipProfit © 2026 · Made for resellers.
+</footer>
+</main>
+</div>
+
+<script>
+let flips = [];
+try {
+  flips = JSON.parse(localStorage.getItem('flipprofit_data') || '[]');
+  if (!Array.isArray(flips)) flips = [];
+} catch(e) {
+  flips = [];
+}
+
+function money(n) {
+  return '$' + n.toFixed(2);
+}
+
+function save() {
+  localStorage.setItem('flipprofit_data', JSON.stringify(flips));
+  render();
+}
+
+function showPage(id,element) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav').forEach(n=>n.classList.remove('active'));
+  if(element) element.classList.add('active');
+  const titles = {
+    dashboard:'Dashboard',
+    add:'Add a flip',
+    flips:'My flips',
+    analytics:'Analytics',
+    about:'About FlipProfit'
+  };
+  document.getElementById('heading').textContent = titles[id];
+  if(id==='add') updateEstimate();
+}
+
+function updateEstimate() {
+  const b = Number(document.getElementById('buy').value) || 0;
+  const s = Number(document.getElementById('sell').value) || 0;
+  const f = Number(document.getElementById('fees').value) || 0;
+  const p = s-b-f;
+  document.getElementById('liveProfit').textContent = money(p);
+  document.getElementById('liveProfit').style.color = p>=0?'#36d99a':'#ff647c';
+}
+
+['buy','sell','fees'].forEach(id=>{
+  document.getElementById(id).addEventListener('input',updateEstimate);
+});
+
+document.getElementById('flipForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const product = document.getElementById('product').value.trim();
+  const buy = Number(document.getElementById('buy').value);
+  const sell = Number(document.getElementById('sell').value);
+  const fees = Number(document.getElementById('fees').value);
+  if(!product || ![buy,sell,fees].every(Number.isFinite) ||
+     buy<0 || sell<0 || fees<0) {
+    alert('Please enter valid amounts.');
+    return;
+  }
+  flips.unshift({
+    id:Date.now(),
+    product,
+    buy,
+    sell,
+    fees,
+    platform:document.getElementById('platform').value,
+    date:new Date().toLocaleDateString()
+  });
+  save();
+  e.target.reset();
+  document.getElementById('fees').value='0';
+  updateEstimate();
+  showPage('dashboard',document.querySelector('.nav'));
+  alert('Your flip was saved!');
+});
+
+function deleteFlip(id) {
+  if(confirm('Delete this flip?')) {
+    flips=flips.filter(f=>f.id!==id);
+    save();
+  }
+}
+
+function tableHTML(items) {
+  if(!items.length) return '<div class="empty">No flips yet. Add your first flip to get started!</div>';
+  return '<table><thead><tr><th>Product</th><th>Platform</th><th>Profit</th><th></th></tr></thead><tbody>'+
+  items.map(f=>'<tr><td>'+escapeHTML(f.product)+'<br><span class="note">'+f.date+'</span></td><td>'+escapeHTML(f.platform)+'</td><td class="'+(f.sell-f.buy-f.fees>=0?'green':'red')+'">'+money(f.sell-f.buy-f.fees)+'</td><td><button class="delete" onclick="deleteFlip('+f.id+')">Delete</button></td></tr>').join('')+
+  '</tbody></table>';
+}
+
+function escapeHTML(s) {
+  return String(s).replace(/[&<>"']/g,c=>({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[c]));
+}
+
+function render() {
+  const revenue=flips.reduce((a,f)=>a+f.sell,0);
+  const profit=flips.reduce((a,f)=>a+f.sell-f.buy-f.fees,0);
+  document.getElementById('revenue').textContent=money(revenue);
+  document.getElementById('profit').textContent=money(profit);
+  document.getElementById('count').textContent=flips.length;
+  document.getElementById('average').textContent=money(flips.length?profit/flips.length:0);
+  document.getElementById('recent').innerHTML=tableHTML(flips.slice(0,5));
+  document.getElementById('allFlips').innerHTML=tableHTML(flips);
+  document.getElementById('analyticsProfit').textContent=money(profit);
+  document.getElementById('analyticsCount').textContent=flips.length;
+
+  const max=Math.max(1,...flips.map(f=>Math.abs(f.sell-f.buy-f.fees)));
+  document.getElementById('bars').innerHTML=flips.length?
+    flips.slice(0,10).map(f=>{
+      const p=f.sell-f.buy-f.fees;
+      return '<div class="bar-row"><div class="bar-label"><span>'+escapeHTML(f.product)+'</span><strong class="'+(p>=0?'green':'red')+'">'+money(p)+'</strong></div><div class="bar"><div class="bar-fill" style="width:'+(Math.abs(p)/max*100)+'%"></div></div></div>';
+    }).join(''):
+    '<div class="empty">Your profit analytics will appear here after you add flips.</div>';
+}
+
+render();
+</script>
 </body>
 </html>
