@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlipProfit - Reseller Tracker</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #090d18;
+      color: white;
+    }
+    header {
+      padding: 25px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #202a3d;
+    }
+    .logo { font-size: 24px; font-weight: bold; color: #38bdf8; }
+    main { max-width: 850px; margin: 70px auto; padding: 20px; }
+    h1 { font-size: 46px; margin-bottom: 12px; }
+    p { color: #aab5c9; line-height: 1.6; }
+    .panel {
+      background: #111a2b;
+      padding: 25px;
+      border: 1px solid #26364e;
+      border-radius: 16px;
+      margin-top: 30px;
+    }
+    label { display: block; margin: 16px 0 8px; }
+    input {
+      width: 100%;
+      padding: 13px;
+      border-radius: 8px;
+      border: 1px solid #33445e;
+      background: #091222;
+      color: white;
+      font-size: 16px;
+    }
+    button {
+      margin-top: 20px;
+      padding: 14px 22px;
+      border: 0;
+      border-radius: 8px;
+      background: #0ea5e9;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    #result {
+      margin-top: 20px;
+      font-size: 25px;
+      color: #4ade80;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">FlipProfit.</div>
+    <span>Reseller Tools</span>
+  </header>
+
+  <main>
+    <h1>Know your profit.<br>Every single flip.</h1>
+    <p>Calculate your real profit before and after selling your products.</p>
+
+    <div class="panel">
+      <h2>Profit Calculator</h2>
+
+      <label>Buying price ($)</label>
+      <input type="number" id="buy" placeholder="50" min="0" step="0.01">
+
+      <label>Selling price ($)</label>
+      <input type="number" id="sell" placeholder="100" min="0" step="0.01">
+
+      <label>Fees and shipping ($)</label>
+      <input type="number" id="fees" placeholder="10" min="0" step="0.01">
+
+      <button onclick="calculate()">Calculate Profit</button>
+
+      <div id="result">Your profit will appear here.</div>
+    </div>
+  </main>
+
+  <script>
+    function calculate() {
+      const buy = Number(document.getElementById("buy").value);
+      const sell = Number(document.getElementById("sell").value);
+      const fees = Number(document.getElementById("fees").value);
+
+      if (!document.getElementById("buy").value ||
+          !document.getElementById("sell").value ||
+          document.getElementById("fees").value === "" ||
+          buy < 0 || sell < 0 || fees < 0) {
+        document.getElementById("result").textContent =
+          "Please enter valid amounts.";
+        return;
+      }
+
+      const profit = sell - buy - fees;
+
+      document.getElementById("result").textContent =
+        "Your profit: $" + profit.toFixed(2);
+    }
+  </script>
+</body>
+</html>
