@@ -473,7 +473,7 @@ function escapeHTML(s) {
   }[c]));
 }
 
-function render(const profit=flips.reduce((a,f)=>a+f.sell-f.buy-f.fees,0);) {
+function render() {
   const bestFlip = flips.length
   ? flips.reduce((best, f) =>
       (f.sell-f.buy-f.fees) > (best.sell-best.buy-best.fees) ? f : best
