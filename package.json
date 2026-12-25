@@ -1,0 +1,12 @@
+{
+  "name": "flipprofit",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "scripts": { "dev": "vercel dev" },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.1",
+    "micro": "^10.0.1",
+    "stripe": "^17.7.0"
+  }
+}
