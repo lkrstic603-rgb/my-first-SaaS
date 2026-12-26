@@ -625,5 +625,62 @@ document.getElementById("flipForm").addEventListener("submit", saveFlip);
   }
 })();
 </script>
+<section id="dealAnalyzer" class="panel">
+  <h2>AI Deal Analyzer</h2>
+  <p>Check whether a product is worth buying before you spend money.</p>
+
+  <label>Product Name</label>
+  <input id="dealProduct" type="text" placeholder="Example: Dyson V8">
+
+  <label>Buying Price ($)</label>
+  <input id="dealBuy" type="number" min="0" step="0.01" placeholder="90">
+
+  <label>Expected Selling Price ($)</label>
+  <input id="dealSell" type="number" min="0" step="0.01" placeholder="175">
+
+  <label>Fees and Shipping ($)</label>
+  <input id="dealFees" type="number" min="0" step="0.01" value="0">
+
+  <button type="button" onclick="analyzeDeal()">Analyze Deal</button>
+
+  <div id="dealResult"></div>
+</section>
+
+<script>
+function analyzeDeal() {
+  const product = document.getElementById("dealProduct").value.trim();
+  const buy = Number(document.getElementById("dealBuy").value);
+  const sell = Number(document.getElementById("dealSell").value);
+  const fees = Number(document.getElementById("dealFees").value);
+
+  const result = document.getElementById("dealResult");
+
+  if (!product || !document.getElementById("dealBuy").value ||
+      !document.getElementById("dealSell").value ||
+      buy < 0 || sell < 0 || fees < 0) {
+    result.textContent = "Please enter a product name and valid prices.";
+    return;
+  }
+
+  const profit = sell - buy - fees;
+  const margin = sell > 0 ? (profit / sell) * 100 : 0;
+
+  let rating;
+  if (profit >= 40 && margin >= 25) {
+    rating = "Great Deal!";
+  } else if (profit > 0) {
+    rating = "Fair Deal";
+  } else {
+    rating = "Bad Deal — You may lose money.";
+  }
+
+  result.innerHTML = `
+    <h3>${rating}</h3>
+    <p>Product: ${product.replace(/[&<>"']/g, "")}</p>
+    <p>Estimated Profit: $${profit.toFixed(2)}</p>
+    <p>Profit Margin: ${margin.toFixed(1)}%</p>
+  `;
+}
+</script>
 </body>
 </html>
