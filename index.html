@@ -352,7 +352,13 @@ async function signIn() {
 
   let result;
   if (isSignUp) {
-    result = await sb.auth.signUp({ email, password });
+    result = await sb.auth.signUp({
+  email,
+  password,
+  options: {
+    emailRedirectTo: "https://flipprofit-chi.vercel.app/"
+  }
+});
   } else {
     result = await sb.auth.signInWithPassword({ email, password });
   }
